@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TikTok Session Extractor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <h1>TikTok Session Extractor</h1>
+
+  <div class="status">
+    <span>sessionid</span><span class="badge" id="badge-sessionid">…</span>
+    <span>tt_webid</span><span class="badge" id="badge-tt_webid">…</span>
+    <span>tt_webid_v2</span><span class="badge" id="badge-tt_webid_v2">…</span>
+    <span>msToken</span><span class="badge" id="badge-msToken">…</span>
+  </div>
+
+  <button id="export" disabled>Export session.json</button>
+
+  <p id="message"></p>
+
+  <p class="hint">
+    Browse TikTok while logged in so the cookies are set, then export.
+  </p>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Exported sessions — never commit these
+session*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

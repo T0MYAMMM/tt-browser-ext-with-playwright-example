@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "TikTok Session Extractor",
+  "version": "1.0.0",
+  "description": "Export the current TikTok browser session as session.json.",
+  "permissions": ["cookies"],
+  "host_permissions": ["https://*.tiktok.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TikTok Session Extractor"
+  }
+}
