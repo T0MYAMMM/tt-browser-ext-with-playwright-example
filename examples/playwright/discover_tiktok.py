@@ -73,11 +73,13 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     args = parse_args()
 
+    # Handle session
     try:
         session = Session.from_file(args.session)
     except (OSError, ValueError) as exc:
         raise SystemExit(f"cannot load session: {exc}") from exc
 
+    # Execute the discovery
     places = asyncio.run(
         discover(session, args.queries, limit=args.limit, headless=not args.headed)
     )
