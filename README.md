@@ -9,8 +9,9 @@ extension/            Chrome extension (JSON export only)
   lib/session.js      session document assembly
   lib/download.js     JSON file download
 examples/playwright/  replaying a session with Playwright
-  tt_session/         reusable loader + browser context
-  open_tiktok.py      CLI example
+  tt_session/         loader, browser context, place extraction
+  open_tiktok.py      open a page, report session state
+  discover_tiktok.py  discover places (POIs) and write JSON
 ```
 
 ## Install the extension
@@ -65,6 +66,40 @@ async with tiktok_page(session, headless=False) as page:
 
 The logged-in nav avatar is a 0x0 wrapper element, so wait for `state="attached"` —
 the default `"visible"` never matches it.
+
+## Discovering places
+
+TikTok has no public places directory. Places ride along on video items: search
+results carry a `poi` object for the venue a video was tagged at.
+`discover_tiktok.py` searches, paginates, and writes the deduplicated places.
+
+```bash
+python discover_tiktok.py session.json "kuliner jakarta" --limit 60
+python discover_tiktok.py session.json "cafe bandung" "resto bali" \
+    --limit 40 --out places.json
+```
+
+```json
+[
+  {
+    "id": "21568226366516922",
+    "name": "Mala Jia Hot Wok",
+    "address": "Jl. Raya Casablanca, Menteng Dalam, Kec. Tebet, Jakarta 12960",
+    "city": "Jakarta",
+    "province": "",
+    "country": "",
+    "category": "Food and Drink",
+    "subcategory": "Chinese Restaurant",
+    "query": "kuliner jakarta",
+    "video_id": "7608768486646582548",
+    "author": "cikpicks"
+  }
+]
+```
+
+Coverage depends entirely on the query — location-specific terms ("kuliner
+jakarta") return a POI on nearly every result, while generic ones return few or
+none. Each scroll round yields roughly 10-13 new places.
 
 ## Security
 

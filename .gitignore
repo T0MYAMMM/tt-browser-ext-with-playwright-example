@@ -1,6 +1,9 @@
 # Exported sessions — never commit these
 session*.json
 
+# Scraped output
+places.json
+
 # Python
 __pycache__/
 *.py[cod]
