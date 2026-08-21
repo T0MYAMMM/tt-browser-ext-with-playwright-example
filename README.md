@@ -57,9 +57,14 @@ from tt_session import Session, tiktok_page
 session = Session.from_file(Path("session.json"))
 
 async with tiktok_page(session, headless=False) as page:
-    await page.goto("https://www.tiktok.com/foryou")
+    await page.goto("https://www.tiktok.com/foryou", wait_until="domcontentloaded")
+    # TikTok renders the nav client-side; wait for it before reading the DOM.
+    await page.wait_for_selector('[data-e2e="profile-icon"]', state="attached")
     print(await page.title())
 ```
+
+The logged-in nav avatar is a 0x0 wrapper element, so wait for `state="attached"` —
+the default `"visible"` never matches it.
 
 ## Security
 
